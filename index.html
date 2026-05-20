@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>つんすこ</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b0f;
+      --surface: #10151d;
+      --surface-2: #161d27;
+      --surface-3: #1d2632;
+      --line: #2b3543;
+      --text: #f4f7fb;
+      --muted: #9aa8b7;
+      --soft: #c7d0da;
+      --accent: #00a78e;
+      --accent-2: #2f7cf6;
+      --danger: #e34d59;
+      --warning: #f0a12b;
+      --focus: rgba(0, 167, 142, .25);
+      --shadow: 0 24px 80px rgba(0, 0, 0, .42);
+      --fast: #00a78e;
+      --high: #e34d59;
+      --mid: #f0a12b;
+      --low: #2f7cf6;
+      --none: #6d7886;
+      --fast-soft: rgba(0, 167, 142, .13);
+      --high-soft: rgba(227, 77, 89, .13);
+      --mid-soft: rgba(240, 161, 43, .14);
+      --low-soft: rgba(47, 124, 246, .14);
+      --none-soft: rgba(109, 120, 134, .14);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --surface-3: #e4eaf0;
+      --line: #cfd8e3;
+      --text: #151a21;
+      --muted: #5d6977;
+      --soft: #334052;
+      --accent: #008b78;
+      --accent-2: #245fd4;
+      --danger: #c93643;
+      --warning: #b96f00;
+      --focus: rgba(0, 139, 120, .18);
+      --shadow: 0 24px 70px rgba(31, 42, 55, .22);
+      --none: #7a8490;
+      --fast-soft: rgba(0, 139, 120, .12);
+      --high-soft: rgba(201, 54, 67, .12);
+      --mid-soft: rgba(185, 111, 0, .13);
+      --low-soft: rgba(36, 95, 212, .12);
+      --none-soft: rgba(122, 132, 144, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .app {
+      min-height: 100vh;
+      padding: 20px clamp(14px, 3vw, 34px) 34px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 16px;
+      max-width: 1180px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .theme-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .theme-button:hover {
+      background: var(--surface-2);
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .tab-button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--soft);
+      font-weight: 700;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .tab-button[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      min-height: 140px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .donut {
+      width: 108px;
+      height: 108px;
+    }
+
+    .donut-track {
+      stroke: var(--surface-3);
+    }
+
+    .donut-value {
+      stroke-linecap: round;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dasharray .28s ease;
+    }
+
+    .donut text {
+      fill: var(--text);
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .metric h2 {
+      margin: 0;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .metric p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.is-active {
+      display: block;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .task-input,
+    .goal-input,
+    .reason-input {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .task-input {
+      min-height: 44px;
+      padding: 0 13px;
+    }
+
+    .goal-input {
+      min-height: 42px;
+      padding: 0 12px;
+    }
+
+    .reason-input {
+      min-height: 38px;
+      padding: 0 11px;
+    }
+
+    .task-input::placeholder,
+    .goal-input::placeholder,
+    .reason-input::placeholder {
+      color: var(--muted);
+    }
+
+    .task-input:focus,
+    .goal-input:focus,
+    .reason-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .goal-input.is-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 4px rgba(227, 77, 89, .18);
+    }
+
+    .primary-button,
+    .secondary-button,
+    .danger-button,
+    .icon-button,
+    .action-button,
+    .delete-row-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      border-radius: 8px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .primary-button {
+      min-width: 92px;
+      padding: 0 16px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .primary-button:hover {
+      filter: brightness(1.05);
+    }
+
+    .secondary-button {
+      min-width: 92px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .danger-button {
+      min-width: 92px;
+      padding: 0 14px;
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .icon-button {
+      width: 38px;
+      flex: 0 0 38px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    .action-button {
+      min-width: 72px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .delete-row-button {
+      min-width: 62px;
+      padding: 0 10px;
+      border: 1px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .action-button:hover,
+    .delete-row-button:hover,
+    .secondary-button:hover,
+    .icon-button:hover {
+      background: var(--surface-3);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .task-table {
+      width: 100%;
+      min-width: 750px;
+      border-collapse: collapse;
+    }
+
+    .task-table th,
+    .task-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+
+    .task-table th {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .task-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .task-table tbody tr {
+      transition: background .18s ease;
+    }
+
+    .task-table tbody tr.is-prioritized {
+      background: var(--priority-soft);
+    }
+
+    .task-title {
+      color: var(--text);
+      font-weight: 680;
+      overflow-wrap: anywhere;
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 58px);
+      gap: 8px;
+      justify-content: end;
+    }
+
+    .priority-choice {
+      display: inline-grid;
+      grid-template-rows: 22px auto;
+      place-items: center;
+      gap: 2px;
+      min-width: 0;
+      padding: 3px 0 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 760;
+    }
+
+    .priority-dot {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--priority-color);
+      border-radius: 999px;
+      background: transparent;
+      transform: scale(1);
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+
+    .priority-choice.is-selected {
+      color: var(--text);
+    }
+
+    .priority-choice.is-selected .priority-dot {
+      background: var(--priority-color);
+      box-shadow: 0 0 0 5px var(--priority-soft);
+      transform: scale(1.12);
+    }
+
+    .priority-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 56px;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: var(--priority-soft);
+      color: var(--priority-color);
+      font-size: .8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .empty {
+      padding: 26px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .list-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 10px 2px 0;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .load-more-button {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .load-more-button:hover {
+      background: var(--surface-3);
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .history-actions {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+
+    .history-main {
+      min-width: 0;
+    }
+
+    .history-title {
+      margin: 0 0 7px;
+      color: var(--text);
+      font-weight: 760;
+      overflow-wrap: anywhere;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .reason-summary {
+      margin-top: 9px;
+    }
+
+    .reason-summary summary {
+      cursor: pointer;
+      color: var(--soft);
+      font-weight: 720;
+    }
+
+    .goal-summary {
+      margin-top: 9px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--soft);
+      overflow-wrap: anywhere;
+    }
+
+    .goal-summary strong {
+      color: var(--text);
+    }
+
+    .reason-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 9px;
+    }
+
+    .reason-group {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .reason-group h4 {
+      margin: 0 0 7px;
+      color: var(--soft);
+      font-size: .86rem;
+    }
+
+    .reason-group ul {
+      margin: 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .reason-group li + li {
+      margin-top: 4px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0);
+      transition: background .2s ease;
+    }
+
+    .overlay.is-open {
+      pointer-events: auto;
+      background: rgba(0, 0, 0, .44);
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      width: min(460px, 100vw);
+      height: 100vh;
+      padding: 18px;
+      border-left: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transform: translateX(104%);
+      transition: transform .22s ease;
+    }
+
+    .sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-title {
+      min-width: 0;
+    }
+
+    .sidebar-title p {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 760;
+    }
+
+    .sidebar-title h2 {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.35rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .sidebar-body {
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .sidebar-question {
+      margin: 4px 0 12px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .reason-editor {
+      margin-bottom: 12px;
+    }
+
+    .goal-editor {
+      margin-bottom: 12px;
+    }
+
+    .goal-editor label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--soft);
+      font-size: .94rem;
+      font-weight: 760;
+    }
+
+    .field-error {
+      display: none;
+      margin: 6px 0 0;
+      color: var(--danger);
+      font-size: .82rem;
+      font-weight: 720;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .reason-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .reason-editor-head h3 {
+      margin: 0;
+      color: var(--soft);
+      font-size: .94rem;
+    }
+
+    .reason-fields {
+      display: grid;
+      gap: 8px;
+    }
+
+    .sidebar-footer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 780px) {
+      .app {
+        padding-top: 14px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .brand h1 {
+        font-size: 1.08rem;
+      }
+
+      .brand p {
+        display: none;
+      }
+
+      .theme-button {
+        min-width: 42px;
+        padding: 0 10px;
+      }
+
+      .theme-text {
+        display: none;
+      }
+
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        grid-template-columns: 92px minmax(0, 1fr);
+        min-height: 122px;
+        padding: 12px;
+      }
+
+      .donut {
+        width: 90px;
+        height: 90px;
+      }
+
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-button {
+        width: 100%;
+      }
+
+      .task-table {
+        min-width: 650px;
+      }
+
+      .task-table th,
+      .task-table td {
+        padding: 9px 8px;
+      }
+
+      .priority-grid {
+        grid-template-columns: repeat(4, 46px);
+        gap: 5px;
+      }
+
+      .priority-choice {
+        font-size: .68rem;
+      }
+
+      .action-button {
+        min-width: 62px;
+        padding: 0 9px;
+      }
+
+      .delete-row-button {
+        min-width: 54px;
+        padding: 0 8px;
+      }
+
+      .history-item,
+      .reason-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .history-item {
+        gap: 9px;
+      }
+
+      .history-actions {
+        justify-content: flex-start;
+      }
+
+      .list-footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .metric {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+
+      .sidebar {
+        padding: 14px;
+      }
+
+      .sidebar-title h2 {
+        font-size: 1.15rem;
+      }
+
+      .sidebar-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>つんすこ</h1>
+        <p>優先度と費用対効果で、実施するタスクを絞り込む</p>
+      </div>
+      <button class="theme-button" id="themeToggle" type="button" aria-label="テーマを切り替える">
+        <span id="themeIcon" aria-hidden="true">●</span>
+        <span class="theme-text" id="themeText">ホワイト</span>
+      </button>
+    </header>
+
+    <main class="shell">
+      <nav class="tabs" aria-label="リスト切替">
+        <button class="tab-button" type="button" data-view-button="active" aria-selected="true">タスクリスト</button>
+        <button class="tab-button" type="button" data-view-button="completed" aria-selected="false">完了リスト</button>
+        <button class="tab-button" type="button" data-view-button="discarded" aria-selected="false">破棄リスト</button>
+      </nav>
+
+      <section class="metrics" aria-label="効果指標">
+        <article class="metric">
+          <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="wasteTitle wasteDesc">
+            <title id="wasteTitle">無駄タスク削減率</title>
+            <desc id="wasteDesc">破棄タスク数を作成済み全タスク数で割った割合</desc>
+            <circle class="donut-track" cx="60" cy="60" r="45" fill="none" stroke-width="14"></circle>
+            <circle class="donut-value" id="wasteDonut" cx="60" cy="60" r="45" fill="none" stroke="var(--accent)" stroke-width="14" stroke-dasharray="0 999"></circle>
+            <text id="wastePercent" x="60" y="65" text-anchor="middle">0%</text>
+          </svg>
+          <div>
+            <h2>無駄タスク削減率</h2>
+            <p id="wasteDetail">破棄 0件 / 全体 0件</p>
+          </div>
+        </article>
+
+        <article class="metric">
+          <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="deadlineTitle deadlineDesc">
+            <title id="deadlineTitle">納期漏れ防止推定率</title>
+            <desc id="deadlineDesc">完了済みのFast・高タスク数をFast・高タスク総数で割った推定割合</desc>
+            <circle class="donut-track" cx="60" cy="60" r="45" fill="none" stroke-width="14"></circle>
+            <circle class="donut-value" id="deadlineDonut" cx="60" cy="60" r="45" fill="none" stroke="var(--accent-2)" stroke-width="14" stroke-dasharray="0 999"></circle>
+            <text id="deadlinePercent" x="60" y="65" text-anchor="middle">0%</text>
+          </svg>
+          <div>
+            <h2>納期漏れ防止推定率（推定）</h2>
+            <p id="deadlineDetail">完了 0件 / Fast・高 0件</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="view is-active" id="activeView" aria-label="タスクリスト">
+        <div class="input-row">
+          <label class="sr-only" for="taskInput">タスク名</label>
+          <input class="task-input" id="taskInput" type="text" autocomplete="off" placeholder="タスクを入力">
+          <button class="primary-button" id="addTaskButton" type="button">追加</button>
+        </div>
+        <div id="activeList"></div>
+      </section>
+
+      <section class="view" id="completedView" aria-label="完了リスト">
+        <div class="history-list" id="completedList"></div>
+      </section>
+
+      <section class="view" id="discardedView" aria-label="破棄リスト">
+        <div class="history-list" id="discardedList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-hidden="true" aria-labelledby="sidebarTaskTitle">
+    <div class="sidebar-header">
+      <div class="sidebar-title">
+        <p>実施判断</p>
+        <h2 id="sidebarTaskTitle"></h2>
+      </div>
+      <button class="icon-button" id="closeSidebarButton" type="button" aria-label="閉じる">×</button>
+    </div>
+
+    <div class="sidebar-body">
+      <div class="sidebar-question">費用対効果観点で実施すべきか？</div>
+
+      <section class="goal-editor" aria-label="ゴール">
+        <label for="goalInput">ゴール</label>
+        <input class="goal-input" id="goalInput" type="text" autocomplete="off" placeholder="このタスクで達成したい状態">
+        <p class="field-error" id="goalError">完了する場合はゴールの入力が必要です</p>
+      </section>
+
+      <section class="reason-editor" aria-label="やるべき根拠">
+        <div class="reason-editor-head">
+          <h3>やるべき根拠</h3>
+          <button class="icon-button" id="addDoReasonButton" type="button" aria-label="やるべき根拠を追加">＋</button>
+        </div>
+        <div class="reason-fields" id="doReasonFields"></div>
+      </section>
+
+      <section class="reason-editor" aria-label="やらないべき根拠">
+        <div class="reason-editor-head">
+          <h3>やらないべき根拠</h3>
+          <button class="icon-button" id="addDontReasonButton" type="button" aria-label="やらないべき根拠を追加">＋</button>
+        </div>
+        <div class="reason-fields" id="dontReasonFields"></div>
+      </section>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="primary-button" id="completeTaskButton" type="button">完了</button>
+      <button class="danger-button" id="discardTaskButton" type="button">やらない</button>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "single-file-task-manager:v1";
+      const DELETED_STORAGE_KEY = "single-file-task-manager:deleted:v1";
+      const THEME_KEY = "single-file-task-manager:theme";
+      const PAGE_SIZE = 50;
+      const PRIORITIES = ["Fast", "高", "中", "低"];
+      const PRIORITY_ORDER = { Fast: 0, 高: 1, 中: 2, 低: 3, "": 4 };
+      const PRIORITY_COLORS = {
+        Fast: "var(--fast)",
+        高: "var(--high)",
+        中: "var(--mid)",
+        低: "var(--low)",
+        "": "var(--none)"
+      };
+      const PRIORITY_SOFT_COLORS = {
+        Fast: "var(--fast-soft)",
+        高: "var(--high-soft)",
+        中: "var(--mid-soft)",
+        低: "var(--low-soft)",
+        "": "var(--none-soft)"
+      };
+
+      const state = {
+        tasks: [],
+        currentView: "active",
+        sidebarTaskId: null,
+        visibleLimits: {
+          active: PAGE_SIZE,
+          completed: PAGE_SIZE,
+          discarded: PAGE_SIZE
+        }
+      };
+
+      const elements = {
+        themeToggle: document.getElementById("themeToggle"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeText: document.getElementById("themeText"),
+        taskInput: document.getElementById("taskInput"),
+        addTaskButton: document.getElementById("addTaskButton"),
+        activeList: document.getElementById("activeList"),
+        completedList: document.getElementById("completedList"),
+        discardedList: document.getElementById("discardedList"),
+        overlay: document.getElementById("overlay"),
+        sidebar: document.getElementById("sidebar"),
+        sidebarTaskTitle: document.getElementById("sidebarTaskTitle"),
+        closeSidebarButton: document.getElementById("closeSidebarButton"),
+        goalInput: document.getElementById("goalInput"),
+        goalError: document.getElementById("goalError"),
+        addDoReasonButton: document.getElementById("addDoReasonButton"),
+        addDontReasonButton: document.getElementById("addDontReasonButton"),
+        doReasonFields: document.getElementById("doReasonFields"),
+        dontReasonFields: document.getElementById("dontReasonFields"),
+        completeTaskButton: document.getElementById("completeTaskButton"),
+        discardTaskButton: document.getElementById("discardTaskButton"),
+        wasteDonut: document.getElementById("wasteDonut"),
+        wastePercent: document.getElementById("wastePercent"),
+        wasteDetail: document.getElementById("wasteDetail"),
+        deadlineDonut: document.getElementById("deadlineDonut"),
+        deadlinePercent: document.getElementById("deadlinePercent"),
+        deadlineDetail: document.getElementById("deadlineDetail")
+      };
+
+      function init() {
+        loadTasks();
+        applyTheme(loadTheme());
+        bindEvents();
+        render();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll("[data-view-button]").forEach((button) => {
+          button.addEventListener("click", () => setView(button.dataset.viewButton));
+        });
+
+        elements.themeToggle.addEventListener("click", toggleTheme);
+        elements.addTaskButton.addEventListener("click", addTaskFromInput);
+        elements.taskInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            addTaskFromInput();
+          }
+        });
+
+        elements.closeSidebarButton.addEventListener("click", closeSidebar);
+        elements.overlay.addEventListener("click", closeSidebar);
+        elements.goalInput.addEventListener("input", clearGoalError);
+        elements.addDoReasonButton.addEventListener("click", () => addReasonField("do"));
+        elements.addDontReasonButton.addEventListener("click", () => addReasonField("dont"));
+        elements.completeTaskButton.addEventListener("click", () => finishSidebarTask("completed"));
+        elements.discardTaskButton.addEventListener("click", () => finishSidebarTask("discarded"));
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && state.sidebarTaskId) {
+            closeSidebar();
+          }
+        });
+      }
+
+      function loadTasks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          const savedTasks = Array.isArray(saved) ? saved : Array.isArray(saved.tasks) ? saved.tasks : [];
+          const normalizedTasks = savedTasks.map(normalizeTask);
+          const visibleTasks = normalizedTasks.filter(isVisibleTask);
+          const archivedTasks = normalizedTasks
+            .filter((task) => !isVisibleTask(task))
+            .map((task) => ({
+              ...task,
+              status: "deleted",
+              deletedAt: task.deletedAt || new Date().toISOString()
+            }));
+
+          state.tasks = visibleTasks;
+          if (archivedTasks.length || visibleTasks.length !== savedTasks.length) {
+            appendDeletedTasks(archivedTasks);
+            saveTasks();
+          }
+        } catch {
+          state.tasks = [];
+        }
+      }
+
+      function saveTasks() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks.filter(isVisibleTask)));
+      }
+
+      function appendDeletedTasks(tasks) {
+        if (!tasks.length) return;
+        try {
+          const saved = JSON.parse(localStorage.getItem(DELETED_STORAGE_KEY) || "[]");
+          const archive = Array.isArray(saved) ? saved : [];
+          localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify([...archive, ...tasks]));
+        } catch {
+          localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(tasks));
+        }
+      }
+
+      function normalizeTask(task, index) {
+        return {
+          id: task.id || createId(),
+          title: String(task.title || "").trim(),
+          priority: PRIORITIES.includes(task.priority) ? task.priority : "",
+          status: ["active", "completed", "discarded", "deleted"].includes(task.status) ? task.status : "active",
+          createdAt: task.createdAt || new Date().toISOString(),
+          completedAt: task.completedAt || null,
+          discardedAt: task.discardedAt || null,
+          deletedAt: task.deletedAt || null,
+          goal: String(task.goal || "").trim(),
+          doReasons: Array.isArray(task.doReasons) ? task.doReasons : [],
+          dontReasons: Array.isArray(task.dontReasons) ? task.dontReasons : [],
+          order: Number.isFinite(task.order) ? task.order : index
+        };
+      }
+
+      function isVisibleTask(task) {
+        return Boolean(
+          task &&
+          task.title &&
+          ["active", "completed", "discarded"].includes(task.status)
+        );
+      }
+
+      function createId() {
+        if (window.crypto && window.crypto.randomUUID) {
+          return window.crypto.randomUUID();
+        }
+        return `task-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function addTaskFromInput() {
+        const title = elements.taskInput.value.trim();
+        if (!title) {
+          elements.taskInput.focus();
+          return;
+        }
+
+        const nextOrder = state.tasks.reduce((max, task) => Math.max(max, task.order || 0), -1) + 1;
+        state.tasks.push({
+          id: createId(),
+          title,
+          priority: "",
+          status: "active",
+          createdAt: new Date().toISOString(),
+          completedAt: null,
+          discardedAt: null,
+          deletedAt: null,
+          goal: "",
+          doReasons: [],
+          dontReasons: [],
+          order: nextOrder
+        });
+
+        elements.taskInput.value = "";
+        saveTasks();
+        render();
+        elements.taskInput.focus();
+      }
+
+      function setPriority(taskId, priority) {
+        const task = findTask(taskId);
+        if (!task) return;
+        task.priority = task.priority === priority ? "" : priority;
+        saveTasks();
+        render();
+      }
+
+      function deleteTask(taskId) {
+        const task = findTask(taskId);
+        if (!task) return;
+
+        const deletedTask = {
+          ...task,
+          status: "deleted",
+          deletedAt: new Date().toISOString()
+        };
+        state.tasks = state.tasks.filter((currentTask) => currentTask.id !== taskId);
+        appendDeletedTasks([deletedTask]);
+        if (state.sidebarTaskId === taskId) {
+          closeSidebar();
+        }
+        clampVisibleLimits();
+        saveTasks();
+        render();
+      }
+
+      function clampVisibleLimits() {
+        ["active", "completed", "discarded"].forEach((status) => {
+          const total = state.tasks.reduce((count, task) => count + (isVisibleTask(task) && task.status === status ? 1 : 0), 0);
+          const roundedLimit = Math.max(PAGE_SIZE, Math.ceil(total / PAGE_SIZE) * PAGE_SIZE);
+          state.visibleLimits[status] = Math.min(state.visibleLimits[status], roundedLimit);
+        });
+      }
+
+      function openSidebar(taskId) {
+        const task = findTask(taskId);
+        if (!task) return;
+        state.sidebarTaskId = taskId;
+        elements.sidebarTaskTitle.textContent = task.title;
+        elements.goalInput.value = task.goal || "";
+        clearGoalError();
+        renderReasonFields("do", ensureTwoFields(task.doReasons));
+        renderReasonFields("dont", ensureTwoFields(task.dontReasons));
+        elements.overlay.hidden = false;
+        requestAnimationFrame(() => {
+          elements.overlay.classList.add("is-open");
+          elements.sidebar.classList.add("is-open");
+          elements.sidebar.setAttribute("aria-hidden", "false");
+        });
+      }
+
+      function closeSidebar() {
+        state.sidebarTaskId = null;
+        elements.overlay.classList.remove("is-open");
+        elements.sidebar.classList.remove("is-open");
+        elements.sidebar.setAttribute("aria-hidden", "true");
+        setTimeout(() => {
+          if (!state.sidebarTaskId) {
+            elements.overlay.hidden = true;
+          }
+        }, 220);
+      }
+
+      function finishSidebarTask(nextStatus) {
+        const task = findTask(state.sidebarTaskId);
+        if (!task) return;
+
+        const goal = elements.goalInput.value.trim();
+        if (nextStatus === "completed" && !goal) {
+          showGoalError();
+          return;
+        }
+
+        task.goal = goal;
+        task.doReasons = collectReasonValues(elements.doReasonFields);
+        task.dontReasons = collectReasonValues(elements.dontReasonFields);
+        task.status = nextStatus;
+        if (nextStatus === "completed") {
+          task.completedAt = new Date().toISOString();
+          task.discardedAt = null;
+          setView("completed");
+        } else {
+          task.discardedAt = new Date().toISOString();
+          task.completedAt = null;
+          setView("discarded");
+        }
+
+        saveTasks();
+        closeSidebar();
+        render();
+      }
+
+      function showGoalError() {
+        elements.goalInput.classList.add("is-invalid");
+        elements.goalInput.setAttribute("aria-invalid", "true");
+        elements.goalInput.setAttribute("aria-describedby", "goalError");
+        elements.goalError.classList.add("is-visible");
+        elements.goalInput.focus();
+      }
+
+      function clearGoalError() {
+        elements.goalInput.classList.remove("is-invalid");
+        elements.goalInput.removeAttribute("aria-invalid");
+        elements.goalInput.removeAttribute("aria-describedby");
+        elements.goalError.classList.remove("is-visible");
+      }
+
+      function addReasonField(type) {
+        const container = type === "do" ? elements.doReasonFields : elements.dontReasonFields;
+        const input = createReasonInput(type, "");
+        container.appendChild(input);
+        input.focus();
+      }
+
+      function renderReasonFields(type, values) {
+        const container = type === "do" ? elements.doReasonFields : elements.dontReasonFields;
+        container.replaceChildren();
+        values.forEach((value) => container.appendChild(createReasonInput(type, value)));
+      }
+
+      function createReasonInput(type, value) {
+        const input = document.createElement("input");
+        input.className = "reason-input";
+        input.type = "text";
+        input.value = value;
+        input.placeholder = type === "do" ? "やるべき根拠" : "やらないべき根拠";
+        return input;
+      }
+
+      function ensureTwoFields(values) {
+        const result = Array.isArray(values) ? [...values] : [];
+        while (result.length < 2) {
+          result.push("");
+        }
+        return result;
+      }
+
+      function collectReasonValues(container) {
+        return Array.from(container.querySelectorAll("input"))
+          .map((input) => input.value.trim())
+          .filter(Boolean);
+      }
+
+      function setView(view) {
+        state.currentView = view;
+        document.querySelectorAll("[data-view-button]").forEach((button) => {
+          button.setAttribute("aria-selected", String(button.dataset.viewButton === view));
+        });
+        document.querySelectorAll(".view").forEach((section) => {
+          section.classList.toggle("is-active", section.id === `${view}View`);
+        });
+        renderCurrentView();
+      }
+
+      function render() {
+        renderMetrics();
+        renderCurrentView();
+      }
+
+      function renderCurrentView() {
+        if (state.currentView === "active") {
+          renderActiveList();
+          return;
+        }
+        renderHistoryList(state.currentView);
+      }
+
+      function renderMetrics() {
+        let discarded = 0;
+        let fastHighTotal = 0;
+        let completedFastHigh = 0;
+        let total = 0;
+
+        state.tasks.forEach((task) => {
+          if (!isVisibleTask(task)) {
+            return;
+          }
+
+          total += 1;
+          if (task.status === "discarded") {
+            discarded += 1;
+          }
+          if (task.priority === "Fast" || task.priority === "高") {
+            fastHighTotal += 1;
+            if (task.status === "completed") {
+              completedFastHigh += 1;
+            }
+          }
+        });
+
+        const wasteRate = total ? discarded / total : 0;
+        const deadlineRate = fastHighTotal ? completedFastHigh / fastHighTotal : 0;
+
+        updateDonut(elements.wasteDonut, elements.wastePercent, wasteRate);
+        elements.wasteDetail.textContent = `破棄 ${discarded}件 / 全体 ${total}件`;
+
+        updateDonut(elements.deadlineDonut, elements.deadlinePercent, deadlineRate);
+        elements.deadlineDetail.textContent = `完了 ${completedFastHigh}件 / Fast・高 ${fastHighTotal}件`;
+      }
+
+      function updateDonut(circle, label, rate) {
+        const radius = 45;
+        const circumference = 2 * Math.PI * radius;
+        const percent = Math.round(rate * 100);
+        circle.setAttribute("stroke-dasharray", `${circumference * rate} ${circumference}`);
+        label.textContent = `${percent}%`;
+      }
+
+      function renderActiveList() {
+        const tasks = sortedActiveTasks();
+        if (!tasks.length) {
+          elements.activeList.innerHTML = '<div class="empty">タスクはありません</div>';
+          return;
+        }
+
+        const visibleTasks = tasks.slice(0, state.visibleLimits.active);
+        const table = document.createElement("div");
+        table.className = "table-wrap";
+        table.innerHTML = `
+          <table class="task-table">
+            <thead>
+              <tr>
+                <th>タスク名</th>
+                <th>優先度</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        `;
+
+        const body = table.querySelector("tbody");
+        visibleTasks.forEach((task) => body.appendChild(createActiveRow(task)));
+        elements.activeList.replaceChildren(table, createListFooter("active", visibleTasks.length, tasks.length));
+      }
+
+      function createActiveRow(task) {
+        const row = document.createElement("tr");
+        row.className = task.priority ? "is-prioritized" : "";
+        row.style.setProperty("--priority-color", PRIORITY_COLORS[task.priority]);
+        row.style.setProperty("--priority-soft", PRIORITY_SOFT_COLORS[task.priority]);
+
+        const titleCell = document.createElement("td");
+        titleCell.className = "task-title";
+        titleCell.textContent = task.title;
+
+        const priorityCell = document.createElement("td");
+        const grid = document.createElement("div");
+        grid.className = "priority-grid";
+        PRIORITIES.forEach((priority) => grid.appendChild(createPriorityButton(task, priority)));
+        priorityCell.appendChild(grid);
+
+        const actionCell = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+
+        const action = document.createElement("button");
+        action.className = "action-button";
+        action.type = "button";
+        action.textContent = "実施";
+        action.addEventListener("click", () => openSidebar(task.id));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-row-button";
+        deleteButton.type = "button";
+        deleteButton.textContent = "削除";
+        deleteButton.setAttribute("aria-label", `${task.title}を削除`);
+        deleteButton.addEventListener("click", () => deleteTask(task.id));
+
+        actions.append(action, deleteButton);
+        actionCell.appendChild(actions);
+
+        row.append(titleCell, priorityCell, actionCell);
+        return row;
+      }
+
+      function createPriorityButton(task, priority) {
+        const button = document.createElement("button");
+        button.className = `priority-choice${task.priority === priority ? " is-selected" : ""}`;
+        button.type = "button";
+        button.style.setProperty("--priority-color", PRIORITY_COLORS[priority]);
+        button.style.setProperty("--priority-soft", PRIORITY_SOFT_COLORS[priority]);
+        button.setAttribute("aria-label", `${priority}を選択`);
+        button.innerHTML = `<span class="priority-dot" aria-hidden="true"></span><span>${priority}</span>`;
+        button.addEventListener("click", () => setPriority(task.id, priority));
+        return button;
+      }
+
+      function createListFooter(status, shown, total) {
+        const footer = document.createElement("div");
+        footer.className = "list-footer";
+
+        const count = document.createElement("span");
+        count.textContent = `${shown}件表示中 / 全${total}件`;
+        footer.appendChild(count);
+
+        if (shown < total) {
+          const button = document.createElement("button");
+          button.className = "load-more-button";
+          button.type = "button";
+          button.textContent = "さらに表示";
+          button.addEventListener("click", () => {
+            state.visibleLimits[status] += PAGE_SIZE;
+            renderCurrentView();
+          });
+          footer.appendChild(button);
+        }
+
+        return footer;
+      }
+
+      function renderHistoryList(status) {
+        const container = status === "completed" ? elements.completedList : elements.discardedList;
+        const tasks = state.tasks
+          .filter((task) => isVisibleTask(task) && task.status === status)
+          .sort((a, b) => new Date(getStatusDate(b, status)) - new Date(getStatusDate(a, status)));
+
+        if (!tasks.length) {
+          container.innerHTML = `<div class="empty">${status === "completed" ? "完了済み" : "破棄済み"}タスクはありません</div>`;
+          return;
+        }
+
+        const visibleTasks = tasks.slice(0, state.visibleLimits[status]);
+        container.replaceChildren(
+          ...visibleTasks.map((task) => createHistoryItem(task, status)),
+          createListFooter(status, visibleTasks.length, tasks.length)
+        );
+      }
+
+      function createHistoryItem(task, status) {
+        const item = document.createElement("article");
+        item.className = "history-item";
+
+        const main = document.createElement("div");
+        main.className = "history-main";
+
+        const title = document.createElement("h3");
+        title.className = "history-title";
+        title.textContent = task.title;
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+        meta.appendChild(createPriorityLabel(task.priority));
+        meta.appendChild(document.createTextNode(`${status === "completed" ? "完了" : "破棄"}日時: ${formatDateTime(getStatusDate(task, status))}`));
+
+        main.append(title, meta);
+
+        if (hasReasons(task)) {
+          main.appendChild(createReasonSummary(task));
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "history-actions";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-row-button";
+        deleteButton.type = "button";
+        deleteButton.textContent = "削除";
+        deleteButton.setAttribute("aria-label", `${task.title}を削除`);
+        deleteButton.addEventListener("click", () => deleteTask(task.id));
+
+        actions.appendChild(deleteButton);
+        item.append(main, actions);
+        return item;
+      }
+
+      function createPriorityLabel(priority) {
+        const label = document.createElement("span");
+        label.className = "priority-label";
+        label.style.setProperty("--priority-color", PRIORITY_COLORS[priority || ""]);
+        label.style.setProperty("--priority-soft", PRIORITY_SOFT_COLORS[priority || ""]);
+        label.textContent = priority || "未選択";
+        return label;
+      }
+
+      function createReasonSummary(task) {
+        const details = document.createElement("details");
+        details.className = "reason-summary";
+        details.innerHTML = `
+          <summary>根拠を確認</summary>
+          ${task.goal ? `<div class="goal-summary"><strong>ゴール:</strong> ${escapeHtml(task.goal)}</div>` : ""}
+          <div class="reason-columns">
+            ${createReasonGroupHtml("やるべき根拠", task.doReasons)}
+            ${createReasonGroupHtml("やらないべき根拠", task.dontReasons)}
+          </div>
+        `;
+        return details;
+      }
+
+      function createReasonGroupHtml(title, reasons) {
+        const items = reasons.length
+          ? reasons.map((reason) => `<li>${escapeHtml(reason)}</li>`).join("")
+          : "<li>入力なし</li>";
+        return `<section class="reason-group"><h4>${title}</h4><ul>${items}</ul></section>`;
+      }
+
+      function sortedActiveTasks() {
+        return state.tasks
+          .filter((task) => isVisibleTask(task) && task.status === "active")
+          .sort((a, b) => {
+            const priorityDiff = PRIORITY_ORDER[a.priority || ""] - PRIORITY_ORDER[b.priority || ""];
+            return priorityDiff || (a.order || 0) - (b.order || 0);
+          });
+      }
+
+      function countBy(predicate) {
+        return state.tasks.reduce((count, task) => count + (predicate(task) ? 1 : 0), 0);
+      }
+
+      function findTask(taskId) {
+        return state.tasks.find((task) => task.id === taskId);
+      }
+
+      function getStatusDate(task, status) {
+        return status === "completed" ? task.completedAt : task.discardedAt;
+      }
+
+      function hasReasons(task) {
+        return Boolean(task.goal) || (task.doReasons && task.doReasons.length) || (task.dontReasons && task.dontReasons.length);
+      }
+
+      function formatDateTime(value) {
+        if (!value) return "-";
+        return new Intl.DateTimeFormat("ja-JP", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(new Date(value));
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function loadTheme() {
+        return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
+      }
+
+      function toggleTheme() {
+        applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem(THEME_KEY, theme);
+        elements.themeIcon.textContent = theme === "light" ? "●" : "○";
+        elements.themeText.textContent = theme === "light" ? "ダーク" : "ホワイト";
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
