@@ -102,7 +102,7 @@
       justify-content: space-between;
       gap: 18px;
       margin: 0 auto 16px;
-      max-width: 1180px;
+      max-width: 1440px;
     }
 
     .brand {
@@ -141,9 +141,17 @@
       background: var(--surface-2);
     }
 
-    .shell {
-      max-width: 1180px;
+    .workspace {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      align-items: start;
+      gap: 18px;
+      max-width: 1440px;
       margin: 0 auto;
+    }
+
+    .shell {
+      min-width: 0;
     }
 
     .tabs {
@@ -379,6 +387,15 @@
       width: 100%;
       min-width: 750px;
       border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .task-table .priority-column {
+      width: 264px;
+    }
+
+    .task-table .action-column {
+      width: 150px;
     }
 
     .task-table th,
@@ -393,6 +410,13 @@
       font-size: .78rem;
       font-weight: 800;
       text-align: left;
+    }
+
+    .task-table th:nth-child(2),
+    .task-table th:nth-child(3) {
+      padding-right: 4px;
+      padding-left: 4px;
+      text-align: center;
     }
 
     .task-table tr:last-child td {
@@ -418,6 +442,124 @@
       grid-template-columns: repeat(4, 58px);
       gap: 8px;
       justify-content: end;
+      width: 256px;
+      margin-left: auto;
+    }
+
+    .priority-cell {
+      min-width: 0;
+      padding-right: 4px !important;
+      padding-left: 4px !important;
+    }
+
+    .action-cell {
+      padding-right: 4px !important;
+      padding-left: 4px !important;
+    }
+
+    .priority-meta {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 7px;
+    }
+
+    .goal-edit-button {
+      min-height: 28px;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--soft);
+      font-size: .73rem;
+      font-weight: 760;
+    }
+
+    .goal-edit-button:hover {
+      background: var(--surface-3);
+    }
+
+    .goal-required-note,
+    .task-gate-message {
+      color: var(--danger);
+      font-size: .73rem;
+      font-weight: 760;
+    }
+
+    .task-gate-message {
+      margin: 6px 0 0;
+      line-height: 1.4;
+    }
+
+    .priority-goal-row td {
+      padding: 0 12px 12px;
+      background: var(--surface-2);
+    }
+
+    .priority-goal-panel {
+      padding: 12px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .priority-goal-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .priority-goal-head strong {
+      color: var(--text);
+      font-size: .92rem;
+    }
+
+    .priority-goal-head span {
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .priority-goal-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .priority-goal-field label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--soft);
+      font-size: .78rem;
+      font-weight: 760;
+    }
+
+    .goal-field-error {
+      margin: 5px 0 0;
+      color: var(--danger);
+      font-size: .73rem;
+      font-weight: 760;
+    }
+
+    .goal-input-note {
+      display: block;
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .71rem;
+    }
+
+    .priority-goal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .priority-goal-actions .primary-button,
+    .priority-goal-actions .secondary-button {
+      width: auto;
+      min-height: 34px;
     }
 
     .priority-choice {
@@ -569,6 +711,10 @@
       color: var(--text);
     }
 
+    .goal-summary div + div {
+      margin-top: 5px;
+    }
+
     .reason-columns {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -598,6 +744,245 @@
 
     .reason-group li + li {
       margin-top: 4px;
+    }
+
+    .goal-history-sidebar {
+      position: sticky;
+      top: 20px;
+      max-height: calc(100vh - 40px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .goal-history-panel > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: .88rem;
+      font-weight: 800;
+      cursor: pointer;
+      list-style-position: inside;
+    }
+
+    .goal-history-panel[open] > summary {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .goal-history-count {
+      min-width: 24px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--muted);
+      font-size: .72rem;
+      text-align: center;
+    }
+
+    .goal-history-summary-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .goal-history-toggle-text {
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 700;
+    }
+
+    .goal-history-body {
+      max-height: calc(100vh - 86px);
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .goal-history-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .goal-history-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-2);
+    }
+
+    .goal-history-item-copy {
+      min-width: 0;
+    }
+
+    .goal-history-toggle-button {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+    }
+
+    .goal-history-toggle-button:hover p {
+      color: var(--text);
+    }
+
+    .goal-history-chevron {
+      color: var(--muted);
+      font-size: .76rem;
+      transition: transform .16s ease;
+    }
+
+    .goal-history-toggle-button[aria-expanded="true"] .goal-history-chevron {
+      transform: rotate(90deg);
+    }
+
+    .goal-history-item p {
+      margin: 0;
+      color: var(--soft);
+      font-size: .82rem;
+      font-weight: 680;
+      overflow-wrap: anywhere;
+    }
+
+    .goal-history-status {
+      display: inline-block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .69rem;
+      font-weight: 760;
+    }
+
+    .goal-history-tree {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 7px;
+      margin: 0 0 0 5px;
+      padding: 9px 0 0 15px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .goal-history-tree[hidden] {
+      display: none;
+    }
+
+    .goal-history-tree-item {
+      position: relative;
+      padding: 7px 8px;
+      border-radius: 6px;
+      background: var(--surface-3);
+    }
+
+    .goal-history-tree-item::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: -15px;
+      width: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .goal-history-tree-title {
+      display: block;
+      color: var(--soft);
+      font-size: .76rem;
+      font-weight: 760;
+      overflow-wrap: anywhere;
+    }
+
+    .goal-history-tree-meta {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .66rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .goal-history-tree-empty {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 650;
+    }
+
+    .goal-history-delete-button {
+      min-width: 40px;
+      min-height: 36px;
+      padding: 0 8px;
+      border: 1px solid var(--danger);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--danger);
+      font-size: .7rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .goal-history-delete-button:hover {
+      background: color-mix(in srgb, var(--danger) 12%, transparent);
+    }
+
+    .goal-history-confirmation {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .goal-history-confirmation p {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 650;
+    }
+
+    .goal-history-confirmation-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .goal-history-confirmation-actions button {
+      min-height: 36px;
+      border-radius: 7px;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .goal-history-cancel-button {
+      border: 1px solid var(--line);
+      background: var(--surface-3);
+      color: var(--soft);
+    }
+
+    .goal-history-confirm-button {
+      border: 1px solid var(--danger);
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .goal-history-empty {
+      margin: 0;
+      padding: 10px 4px;
+      color: var(--muted);
+      font-size: .8rem;
     }
 
     .overlay {
@@ -682,28 +1067,25 @@
       margin-bottom: 12px;
     }
 
-    .goal-editor {
+    .sidebar-goals {
+      display: grid;
+      gap: 8px;
       margin-bottom: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
     }
 
-    .goal-editor label {
-      display: block;
-      margin-bottom: 7px;
+    .sidebar-goal {
+      margin: 0;
       color: var(--soft);
-      font-size: .94rem;
-      font-weight: 760;
+      font-size: .9rem;
+      overflow-wrap: anywhere;
     }
 
-    .field-error {
-      display: none;
-      margin: 6px 0 0;
-      color: var(--danger);
-      font-size: .82rem;
-      font-weight: 720;
-    }
-
-    .field-error.is-visible {
-      display: block;
+    .sidebar-goal strong {
+      color: var(--text);
     }
 
     .reason-editor-head {
@@ -744,6 +1126,23 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        display: block;
+        max-width: 1180px;
+      }
+
+      .goal-history-sidebar {
+        position: static;
+        max-height: none;
+        margin-bottom: 14px;
+      }
+
+      .goal-history-body {
+        max-height: 180px;
+      }
     }
 
     @media (max-width: 780px) {
@@ -803,6 +1202,14 @@
         min-width: 650px;
       }
 
+      .task-table .priority-column {
+        width: 207px;
+      }
+
+      .task-table .action-column {
+        width: 132px;
+      }
+
       .task-table th,
       .task-table td {
         padding: 9px 8px;
@@ -811,10 +1218,37 @@
       .priority-grid {
         grid-template-columns: repeat(4, 46px);
         gap: 5px;
+        width: 199px;
       }
 
       .priority-choice {
         font-size: .68rem;
+      }
+
+      .priority-goal-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .priority-goal-panel {
+        position: sticky;
+        left: 8px;
+        width: calc(100vw - 46px);
+      }
+
+      .priority-goal-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .priority-goal-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .priority-goal-actions .primary-button,
+      .priority-goal-actions .secondary-button {
+        width: 100%;
       }
 
       .action-button {
@@ -879,7 +1313,22 @@
       </button>
     </header>
 
-    <main class="shell">
+    <div class="workspace">
+      <aside class="goal-history-sidebar" aria-label="長期ゴール一覧">
+        <details class="goal-history-panel" open>
+          <summary>
+            <span>長期ゴール一覧</span>
+            <span class="goal-history-summary-meta">
+              <span class="goal-history-count" id="goalHistoryCount">0</span>
+              <span class="goal-history-toggle-text">開閉</span>
+            </span>
+          </summary>
+          <div class="goal-history-body" id="goalHistoryList"></div>
+          <p class="sr-only" id="goalHistoryNotice" role="status" aria-live="polite"></p>
+        </details>
+      </aside>
+
+      <main class="shell">
       <nav class="tabs" aria-label="リスト切替">
         <button class="tab-button" type="button" data-view-button="active" aria-selected="true">タスクリスト</button>
         <button class="tab-button" type="button" data-view-button="completed" aria-selected="false">完了リスト</button>
@@ -932,7 +1381,8 @@
       <section class="view" id="discardedView" aria-label="破棄リスト">
         <div class="history-list" id="discardedList"></div>
       </section>
-    </main>
+      </main>
+    </div>
   </div>
 
   <div class="overlay" id="overlay" hidden></div>
@@ -948,10 +1398,9 @@
     <div class="sidebar-body">
       <div class="sidebar-question">費用対効果観点で実施すべきか？</div>
 
-      <section class="goal-editor" aria-label="ゴール">
-        <label for="goalInput">ゴール</label>
-        <input class="goal-input" id="goalInput" type="text" autocomplete="off" placeholder="このタスクで達成したい状態">
-        <p class="field-error" id="goalError">完了する場合はゴールの入力が必要です</p>
+      <section class="sidebar-goals" aria-label="設定済みゴール">
+        <p class="sidebar-goal"><strong>長期ゴール:</strong> <span id="sidebarLongTermGoal"></span></p>
+        <p class="sidebar-goal"><strong>短期ゴール:</strong> <span id="sidebarShortTermGoal"></span></p>
       </section>
 
       <section class="reason-editor" aria-label="やるべき根拠">
@@ -981,6 +1430,7 @@
     (() => {
       const STORAGE_KEY = "single-file-task-manager:v1";
       const DELETED_STORAGE_KEY = "single-file-task-manager:deleted:v1";
+      const HIDDEN_LONG_TERM_GOALS_KEY = "single-file-task-manager:hidden-long-term-goals:v1";
       const THEME_KEY = "single-file-task-manager:theme";
       const PAGE_SIZE = 50;
       const PRIORITIES = ["Fast", "高", "中", "低"];
@@ -1004,6 +1454,12 @@
         tasks: [],
         currentView: "active",
         sidebarTaskId: null,
+        goalEditorTaskId: null,
+        hiddenLongTermGoals: new Set(),
+        pendingHiddenLongTermGoal: "",
+        expandedLongTermGoal: "",
+        pendingPriority: "",
+        gateTaskId: null,
         visibleLimits: {
           active: PAGE_SIZE,
           completed: PAGE_SIZE,
@@ -1017,6 +1473,9 @@
         themeText: document.getElementById("themeText"),
         taskInput: document.getElementById("taskInput"),
         addTaskButton: document.getElementById("addTaskButton"),
+        goalHistoryList: document.getElementById("goalHistoryList"),
+        goalHistoryCount: document.getElementById("goalHistoryCount"),
+        goalHistoryNotice: document.getElementById("goalHistoryNotice"),
         activeList: document.getElementById("activeList"),
         completedList: document.getElementById("completedList"),
         discardedList: document.getElementById("discardedList"),
@@ -1024,8 +1483,8 @@
         sidebar: document.getElementById("sidebar"),
         sidebarTaskTitle: document.getElementById("sidebarTaskTitle"),
         closeSidebarButton: document.getElementById("closeSidebarButton"),
-        goalInput: document.getElementById("goalInput"),
-        goalError: document.getElementById("goalError"),
+        sidebarLongTermGoal: document.getElementById("sidebarLongTermGoal"),
+        sidebarShortTermGoal: document.getElementById("sidebarShortTermGoal"),
         addDoReasonButton: document.getElementById("addDoReasonButton"),
         addDontReasonButton: document.getElementById("addDontReasonButton"),
         doReasonFields: document.getElementById("doReasonFields"),
@@ -1042,6 +1501,7 @@
 
       function init() {
         loadTasks();
+        loadHiddenLongTermGoals();
         applyTheme(loadTheme());
         bindEvents();
         render();
@@ -1054,15 +1514,26 @@
 
         elements.themeToggle.addEventListener("click", toggleTheme);
         elements.addTaskButton.addEventListener("click", addTaskFromInput);
+        let isTaskInputComposing = false;
+        elements.taskInput.addEventListener("compositionstart", () => {
+          isTaskInputComposing = true;
+        });
+        elements.taskInput.addEventListener("compositionend", () => {
+          isTaskInputComposing = false;
+        });
         elements.taskInput.addEventListener("keydown", (event) => {
-          if (event.key === "Enter") {
+          if (
+            event.key === "Enter" &&
+            !event.isComposing &&
+            !isTaskInputComposing &&
+            event.keyCode !== 229
+          ) {
             addTaskFromInput();
           }
         });
 
         elements.closeSidebarButton.addEventListener("click", closeSidebar);
         elements.overlay.addEventListener("click", closeSidebar);
-        elements.goalInput.addEventListener("input", clearGoalError);
         elements.addDoReasonButton.addEventListener("click", () => addReasonField("do"));
         elements.addDontReasonButton.addEventListener("click", () => addReasonField("dont"));
         elements.completeTaskButton.addEventListener("click", () => finishSidebarTask("completed"));
@@ -1078,8 +1549,13 @@
       function loadTasks() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-          const savedTasks = Array.isArray(saved) ? saved : Array.isArray(saved.tasks) ? saved.tasks : [];
-          const normalizedTasks = savedTasks.map(normalizeTask);
+          const savedTasks = Array.isArray(saved)
+            ? saved
+            : isTaskRecord(saved) && Array.isArray(saved.tasks)
+              ? saved.tasks
+              : [];
+          const taskRecords = savedTasks.filter(isTaskRecord);
+          const normalizedTasks = taskRecords.map(normalizeTask);
           const visibleTasks = normalizedTasks.filter(isVisibleTask);
           const archivedTasks = normalizedTasks
             .filter((task) => !isVisibleTask(task))
@@ -1104,27 +1580,111 @@
       }
 
       function appendDeletedTasks(tasks) {
-        if (!tasks.length) return;
+        const taskRecords = Array.isArray(tasks) ? tasks.filter(isTaskRecord) : [];
+        if (!taskRecords.length) return;
         try {
           const saved = JSON.parse(localStorage.getItem(DELETED_STORAGE_KEY) || "[]");
-          const archive = Array.isArray(saved) ? saved : [];
-          localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify([...archive, ...tasks]));
+          const archive = Array.isArray(saved) ? saved.filter(isTaskRecord) : [];
+          localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify([...archive, ...taskRecords]));
         } catch {
-          localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(tasks));
+          localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(taskRecords));
         }
       }
 
+      function loadDeletedTasks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(DELETED_STORAGE_KEY) || "[]");
+          return Array.isArray(saved) ? saved.filter(isTaskRecord) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function isTaskRecord(value) {
+        return Boolean(value && typeof value === "object" && !Array.isArray(value));
+      }
+
+      function normalizeLongTermGoal(value) {
+        const goal = String(value ?? "").trim();
+        if (!goal) return "";
+        try {
+          return goal.normalize("NFKC");
+        } catch {
+          return goal;
+        }
+      }
+
+      function loadHiddenLongTermGoals() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(HIDDEN_LONG_TERM_GOALS_KEY) || "[]");
+          const values = Array.isArray(saved) ? saved : Array.isArray(saved.goals) ? saved.goals : [];
+          state.hiddenLongTermGoals = new Set(values.map(normalizeLongTermGoal).filter(Boolean));
+          saveHiddenLongTermGoals();
+        } catch {
+          state.hiddenLongTermGoals = new Set();
+        }
+      }
+
+      function saveHiddenLongTermGoals() {
+        const goals = [...state.hiddenLongTermGoals].sort((a, b) => a.localeCompare(b, "ja"));
+        localStorage.setItem(HIDDEN_LONG_TERM_GOALS_KEY, JSON.stringify(goals));
+      }
+
+      function restoreLongTermGoal(goal) {
+        const normalizedGoal = normalizeLongTermGoal(goal);
+        if (!normalizedGoal || !state.hiddenLongTermGoals.delete(normalizedGoal)) return;
+        saveHiddenLongTermGoals();
+      }
+
+      function requestHideLongTermGoal(goal) {
+        const normalizedGoal = normalizeLongTermGoal(goal);
+        if (!normalizedGoal) return;
+        state.pendingHiddenLongTermGoal = normalizedGoal;
+        render();
+        requestAnimationFrame(() => {
+          const button = elements.goalHistoryList.querySelector(".goal-history-confirm-button");
+          if (button) button.focus();
+        });
+      }
+
+      function cancelHideLongTermGoal() {
+        state.pendingHiddenLongTermGoal = "";
+        render();
+      }
+
+      function hideLongTermGoal(goal) {
+        const normalizedGoal = normalizeLongTermGoal(goal);
+        if (!normalizedGoal) return;
+
+        state.hiddenLongTermGoals.add(normalizedGoal);
+        state.pendingHiddenLongTermGoal = "";
+        if (state.expandedLongTermGoal === normalizedGoal) {
+          state.expandedLongTermGoal = "";
+        }
+        saveHiddenLongTermGoals();
+        render();
+        elements.goalHistoryNotice.textContent = `「${goal}」を長期ゴール一覧と入力候補から削除しました`;
+      }
+
       function normalizeTask(task, index) {
+        const legacyGoal = String(task.goal || "").trim();
+        const status = ["active", "completed", "discarded", "deleted"].includes(task.status) ? task.status : "active";
+        const shortTermGoal = String(task.shortTermGoal || legacyGoal).trim();
+        const longTermGoal = String(task.longTermGoal || "").trim();
+        const savedPriority = PRIORITIES.includes(task.priority) ? task.priority : "";
+        const priority = status === "active" && !(longTermGoal && shortTermGoal) ? "" : savedPriority;
         return {
           id: task.id || createId(),
           title: String(task.title || "").trim(),
-          priority: PRIORITIES.includes(task.priority) ? task.priority : "",
-          status: ["active", "completed", "discarded", "deleted"].includes(task.status) ? task.status : "active",
+          priority,
+          status,
           createdAt: task.createdAt || new Date().toISOString(),
           completedAt: task.completedAt || null,
           discardedAt: task.discardedAt || null,
           deletedAt: task.deletedAt || null,
-          goal: String(task.goal || "").trim(),
+          goal: legacyGoal,
+          shortTermGoal,
+          longTermGoal,
           doReasons: Array.isArray(task.doReasons) ? task.doReasons : [],
           dontReasons: Array.isArray(task.dontReasons) ? task.dontReasons : [],
           order: Number.isFinite(task.order) ? task.order : index
@@ -1164,6 +1724,8 @@
           discardedAt: null,
           deletedAt: null,
           goal: "",
+          shortTermGoal: "",
+          longTermGoal: "",
           doReasons: [],
           dontReasons: [],
           order: nextOrder
@@ -1178,9 +1740,89 @@
       function setPriority(taskId, priority) {
         const task = findTask(taskId);
         if (!task) return;
+
+        state.gateTaskId = null;
+        if (!hasRequiredGoals(task)) {
+          openGoalEditor(taskId, priority);
+          return;
+        }
+
         task.priority = task.priority === priority ? "" : priority;
         saveTasks();
         render();
+      }
+
+      function openGoalEditor(taskId, priority) {
+        const task = findTask(taskId);
+        if (!task) return;
+        state.goalEditorTaskId = taskId;
+        state.pendingPriority = priority || "";
+        state.gateTaskId = null;
+        render();
+        requestAnimationFrame(() => {
+          const input = document.getElementById(`long-term-goal-${taskId}`);
+          if (input) {
+            input.focus();
+            input.select();
+          }
+        });
+      }
+
+      function closeGoalEditor() {
+        state.goalEditorTaskId = null;
+        state.pendingPriority = "";
+        render();
+      }
+
+      function savePriorityWithGoals(taskId) {
+        const task = findTask(taskId);
+        if (!task) return;
+
+        const longTermInput = document.getElementById(`long-term-goal-${taskId}`);
+        const shortTermInput = document.getElementById(`short-term-goal-${taskId}`);
+        if (!longTermInput || !shortTermInput) return;
+
+        const longTermGoal = longTermInput.value.trim();
+        const shortTermGoal = shortTermInput.value.trim();
+        clearInlineGoalErrors(longTermInput, shortTermInput);
+
+        if (!longTermGoal || !shortTermGoal) {
+          const missingInput = !longTermGoal ? longTermInput : shortTermInput;
+          missingInput.classList.add("is-invalid");
+          missingInput.setAttribute("aria-invalid", "true");
+          const error = getGoalErrorElement(missingInput);
+          if (error) error.hidden = false;
+          missingInput.focus();
+          return;
+        }
+
+        task.longTermGoal = longTermGoal;
+        task.shortTermGoal = shortTermGoal;
+        task.goal = shortTermGoal;
+        restoreLongTermGoal(longTermGoal);
+        if (state.pendingPriority) {
+          task.priority = state.pendingPriority;
+        }
+        state.goalEditorTaskId = null;
+        state.pendingPriority = "";
+        saveTasks();
+        render();
+      }
+
+      function clearInlineGoalErrors(...inputs) {
+        inputs.forEach((input) => {
+          input.classList.remove("is-invalid");
+          input.removeAttribute("aria-invalid");
+          const error = getGoalErrorElement(input);
+          if (error) error.hidden = true;
+        });
+      }
+
+      function getGoalErrorElement(input) {
+        return String(input.getAttribute("aria-describedby") || "")
+          .split(/\s+/)
+          .map((id) => document.getElementById(id))
+          .find((element) => element && element.classList.contains("goal-field-error"));
       }
 
       function deleteTask(taskId) {
@@ -1194,6 +1836,13 @@
         };
         state.tasks = state.tasks.filter((currentTask) => currentTask.id !== taskId);
         appendDeletedTasks([deletedTask]);
+        if (state.goalEditorTaskId === taskId) {
+          state.goalEditorTaskId = null;
+          state.pendingPriority = "";
+        }
+        if (state.gateTaskId === taskId) {
+          state.gateTaskId = null;
+        }
         if (state.sidebarTaskId === taskId) {
           closeSidebar();
         }
@@ -1213,10 +1862,26 @@
       function openSidebar(taskId) {
         const task = findTask(taskId);
         if (!task) return;
+
+        if (!task.priority) {
+          state.gateTaskId = taskId;
+          render();
+          requestAnimationFrame(() => {
+            const button = document.querySelector(`.priority-choice[data-task-id="${taskId}"]`);
+            if (button) button.focus();
+          });
+          return;
+        }
+
+        if (!hasRequiredGoals(task)) {
+          openGoalEditor(taskId, task.priority);
+          return;
+        }
+
         state.sidebarTaskId = taskId;
         elements.sidebarTaskTitle.textContent = task.title;
-        elements.goalInput.value = task.goal || "";
-        clearGoalError();
+        elements.sidebarLongTermGoal.textContent = task.longTermGoal;
+        elements.sidebarShortTermGoal.textContent = task.shortTermGoal;
         renderReasonFields("do", ensureTwoFields(task.doReasons));
         renderReasonFields("dont", ensureTwoFields(task.dontReasons));
         elements.overlay.hidden = false;
@@ -1243,20 +1908,13 @@
         const task = findTask(state.sidebarTaskId);
         if (!task) return;
 
-        const goal = elements.goalInput.value.trim();
-        if (nextStatus === "completed" && !goal) {
-          showGoalError();
-          return;
-        }
-
-        task.goal = goal;
         task.doReasons = collectReasonValues(elements.doReasonFields);
         task.dontReasons = collectReasonValues(elements.dontReasonFields);
         task.status = nextStatus;
         if (nextStatus === "completed") {
           task.completedAt = new Date().toISOString();
           task.discardedAt = null;
-          setView("completed");
+          setView("active");
         } else {
           task.discardedAt = new Date().toISOString();
           task.completedAt = null;
@@ -1266,21 +1924,6 @@
         saveTasks();
         closeSidebar();
         render();
-      }
-
-      function showGoalError() {
-        elements.goalInput.classList.add("is-invalid");
-        elements.goalInput.setAttribute("aria-invalid", "true");
-        elements.goalInput.setAttribute("aria-describedby", "goalError");
-        elements.goalError.classList.add("is-visible");
-        elements.goalInput.focus();
-      }
-
-      function clearGoalError() {
-        elements.goalInput.classList.remove("is-invalid");
-        elements.goalInput.removeAttribute("aria-invalid");
-        elements.goalInput.removeAttribute("aria-describedby");
-        elements.goalError.classList.remove("is-visible");
       }
 
       function addReasonField(type) {
@@ -1332,7 +1975,212 @@
 
       function render() {
         renderMetrics();
+        renderGoalHistory();
         renderCurrentView();
+      }
+
+      function getLongTermGoalHistory() {
+        const goals = new Map();
+        [...state.tasks, ...loadDeletedTasks()].forEach((task) => {
+          const goal = String(task && task.longTermGoal || "").trim();
+          const normalizedGoal = normalizeLongTermGoal(goal);
+          if (!normalizedGoal || state.hiddenLongTermGoals.has(normalizedGoal)) return;
+
+          const isCurrent = isVisibleTask(task) && task.status === "active";
+          const rawDate = task.completedAt || task.discardedAt || task.deletedAt || task.createdAt;
+          const timestamp = getTimestamp(rawDate);
+          const existing = goals.get(normalizedGoal);
+          goals.set(normalizedGoal, {
+            goal: existing && existing.timestamp > timestamp ? existing.goal : goal,
+            isCurrent: isCurrent || Boolean(existing && existing.isCurrent),
+            timestamp: Math.max(timestamp, existing ? existing.timestamp : 0)
+          });
+        });
+
+        return [...goals.values()].sort((a, b) => {
+          if (a.isCurrent !== b.isCurrent) return a.isCurrent ? -1 : 1;
+          return b.timestamp - a.timestamp || a.goal.localeCompare(b.goal, "ja");
+        });
+      }
+
+      function getTimestamp(value) {
+        const timestamp = Date.parse(value || "");
+        return Number.isNaN(timestamp) ? 0 : timestamp;
+      }
+
+      function getCompletedShortTermGoalGroups(longTermGoal) {
+        const normalizedLongTermGoal = normalizeLongTermGoal(longTermGoal);
+        const groups = new Map();
+
+        [...state.tasks, ...loadDeletedTasks()].forEach((task) => {
+          if (!task || typeof task !== "object") return;
+
+          const completedAt = task.completedAt || null;
+          const wasCompleted = task.status === "completed" || (
+            task.status === "deleted" &&
+            Boolean(completedAt) &&
+            !task.discardedAt
+          );
+          const taskLongTermGoal = String(task.longTermGoal || "").trim();
+          const shortTermGoal = String(task.shortTermGoal || task.goal || "").trim();
+          const normalizedShortTermGoal = normalizeLongTermGoal(shortTermGoal);
+
+          if (
+            !wasCompleted ||
+            normalizeLongTermGoal(taskLongTermGoal) !== normalizedLongTermGoal ||
+            !normalizedShortTermGoal
+          ) {
+            return;
+          }
+
+          const completion = {
+            taskTitle: String(task.title || "").trim(),
+            shortTermGoal,
+            completedAt,
+            timestamp: getTimestamp(completedAt)
+          };
+          const existing = groups.get(normalizedShortTermGoal);
+          if (!existing) {
+            groups.set(normalizedShortTermGoal, {
+              shortTermGoal,
+              completions: [completion],
+              latest: completion
+            });
+            return;
+          }
+
+          existing.completions.push(completion);
+          if (completion.timestamp >= existing.latest.timestamp) {
+            existing.shortTermGoal = shortTermGoal;
+            existing.latest = completion;
+          }
+        });
+
+        return [...groups.values()].sort((a, b) => (
+          b.latest.timestamp - a.latest.timestamp ||
+          a.shortTermGoal.localeCompare(b.shortTermGoal, "ja")
+        ));
+      }
+
+      function toggleLongTermGoalTree(goal) {
+        const normalizedGoal = normalizeLongTermGoal(goal);
+        state.expandedLongTermGoal = state.expandedLongTermGoal === normalizedGoal ? "" : normalizedGoal;
+        renderGoalHistory();
+        requestAnimationFrame(() => {
+          const button = [...elements.goalHistoryList.querySelectorAll(".goal-history-toggle-button")]
+            .find((candidate) => candidate.dataset.goalKey === normalizedGoal);
+          if (button) button.focus();
+        });
+      }
+
+      function createCompletedGoalTree(goal, treeId, shortTermGoalGroups) {
+        const tree = document.createElement("ul");
+        tree.className = "goal-history-tree";
+        tree.id = treeId;
+        tree.setAttribute("aria-label", `長期ゴール「${goal}」の完了済み短期ゴール`);
+
+        if (!shortTermGoalGroups.length) {
+          const empty = document.createElement("li");
+          empty.className = "goal-history-tree-empty";
+          empty.textContent = "完了済みの短期ゴールはありません";
+          tree.appendChild(empty);
+          return tree;
+        }
+
+        shortTermGoalGroups.forEach((group) => {
+          const item = document.createElement("li");
+          item.className = "goal-history-tree-item";
+          const title = document.createElement("span");
+          title.className = "goal-history-tree-title";
+          title.textContent = group.shortTermGoal;
+          const meta = document.createElement("span");
+          meta.className = "goal-history-tree-meta";
+          const latestTask = group.latest.taskTitle ? ` ・ 最新タスク: ${group.latest.taskTitle}` : "";
+          meta.textContent = `完了 ${group.completions.length}回${latestTask} ・ ${formatDateTime(group.latest.completedAt)}`;
+          item.append(title, meta);
+          tree.appendChild(item);
+        });
+        return tree;
+      }
+
+      function renderGoalHistory() {
+        const goals = getLongTermGoalHistory();
+        elements.goalHistoryCount.textContent = String(goals.length);
+        if (!goals.length) {
+          const empty = document.createElement("p");
+          empty.className = "goal-history-empty";
+          empty.textContent = "長期ゴールはまだありません";
+          elements.goalHistoryList.replaceChildren(empty);
+          return;
+        }
+
+        const list = document.createElement("ul");
+        list.className = "goal-history-list";
+        goals.forEach(({ goal, isCurrent }, index) => {
+          const normalizedGoal = normalizeLongTermGoal(goal);
+          const completedShortTermGoalGroups = getCompletedShortTermGoalGroups(goal);
+          const isExpanded = state.expandedLongTermGoal === normalizedGoal;
+          const treeId = `goal-history-tree-${index}`;
+          const item = document.createElement("li");
+          item.className = `goal-history-item${isExpanded ? " is-expanded" : ""}`;
+          const copy = document.createElement("button");
+          copy.className = "goal-history-item-copy goal-history-toggle-button";
+          copy.type = "button";
+          copy.dataset.goalKey = normalizedGoal;
+          copy.setAttribute("aria-expanded", String(isExpanded));
+          copy.setAttribute("aria-controls", treeId);
+          copy.setAttribute("aria-label", `長期ゴール「${goal}」の完了済み短期ゴールを${isExpanded ? "閉じる" : "表示する"}`);
+          const text = document.createElement("p");
+          text.textContent = goal;
+          const status = document.createElement("span");
+          status.className = "goal-history-status";
+          status.textContent = `${isCurrent ? "現在使用中" : "過去に使用"} ・ 完了済み短期 ${completedShortTermGoalGroups.length}件`;
+          const copyText = document.createElement("span");
+          copyText.append(text, status);
+          const chevron = document.createElement("span");
+          chevron.className = "goal-history-chevron";
+          chevron.setAttribute("aria-hidden", "true");
+          chevron.textContent = "▶";
+          copy.append(copyText, chevron);
+          copy.addEventListener("click", () => toggleLongTermGoalTree(goal));
+          item.appendChild(copy);
+
+          if (state.pendingHiddenLongTermGoal === normalizedGoal) {
+            const confirmation = document.createElement("div");
+            confirmation.className = "goal-history-confirmation";
+            const message = document.createElement("p");
+            message.textContent = "一覧と入力候補から削除しますか？タスクと履歴は残ります。";
+            const actions = document.createElement("div");
+            actions.className = "goal-history-confirmation-actions";
+            const cancelButton = document.createElement("button");
+            cancelButton.className = "goal-history-cancel-button";
+            cancelButton.type = "button";
+            cancelButton.textContent = "やめる";
+            cancelButton.addEventListener("click", cancelHideLongTermGoal);
+            const confirmButton = document.createElement("button");
+            confirmButton.className = "goal-history-confirm-button";
+            confirmButton.type = "button";
+            confirmButton.textContent = "削除する";
+            confirmButton.setAttribute("aria-label", `長期ゴール「${goal}」を一覧と入力候補から削除する`);
+            confirmButton.addEventListener("click", () => hideLongTermGoal(goal));
+            actions.append(cancelButton, confirmButton);
+            confirmation.append(message, actions);
+            item.appendChild(confirmation);
+          } else {
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "goal-history-delete-button";
+            deleteButton.type = "button";
+            deleteButton.textContent = "削除";
+            deleteButton.setAttribute("aria-label", `長期ゴール「${goal}」を一覧と入力候補から削除`);
+            deleteButton.addEventListener("click", () => requestHideLongTermGoal(goal));
+            item.appendChild(deleteButton);
+          }
+          const tree = createCompletedGoalTree(goal, treeId, completedShortTermGoalGroups);
+          tree.hidden = !isExpanded;
+          item.appendChild(tree);
+          list.appendChild(item);
+        });
+        elements.goalHistoryList.replaceChildren(list);
       }
 
       function renderCurrentView() {
@@ -1396,6 +2244,11 @@
         table.className = "table-wrap";
         table.innerHTML = `
           <table class="task-table">
+            <colgroup>
+              <col>
+              <col class="priority-column">
+              <col class="action-column">
+            </colgroup>
             <thead>
               <tr>
                 <th>タスク名</th>
@@ -1413,6 +2266,7 @@
       }
 
       function createActiveRow(task) {
+        const fragment = document.createDocumentFragment();
         const row = document.createElement("tr");
         row.className = task.priority ? "is-prioritized" : "";
         row.style.setProperty("--priority-color", PRIORITY_COLORS[task.priority]);
@@ -1423,12 +2277,34 @@
         titleCell.textContent = task.title;
 
         const priorityCell = document.createElement("td");
+        priorityCell.className = "priority-cell";
         const grid = document.createElement("div");
         grid.className = "priority-grid";
         PRIORITIES.forEach((priority) => grid.appendChild(createPriorityButton(task, priority)));
         priorityCell.appendChild(grid);
 
+        if (hasRequiredGoals(task)) {
+          const meta = document.createElement("div");
+          meta.className = "priority-meta";
+          const editButton = document.createElement("button");
+          editButton.className = "goal-edit-button";
+          editButton.type = "button";
+          editButton.textContent = "ゴール編集";
+          editButton.addEventListener("click", () => openGoalEditor(task.id, ""));
+          meta.appendChild(editButton);
+          priorityCell.appendChild(meta);
+        } else if (task.priority) {
+          const meta = document.createElement("div");
+          meta.className = "priority-meta";
+          const note = document.createElement("span");
+          note.className = "goal-required-note";
+          note.textContent = "ゴール入力が必要";
+          meta.appendChild(note);
+          priorityCell.appendChild(meta);
+        }
+
         const actionCell = document.createElement("td");
+        actionCell.className = "action-cell";
         const actions = document.createElement("div");
         actions.className = "row-actions";
 
@@ -1447,9 +2323,22 @@
 
         actions.append(action, deleteButton);
         actionCell.appendChild(actions);
+        if (state.gateTaskId === task.id) {
+          const gateMessage = document.createElement("p");
+          gateMessage.className = "task-gate-message";
+          gateMessage.setAttribute("role", "alert");
+          gateMessage.textContent = hasRequiredGoals(task)
+            ? "優先度を選択してください"
+            : "先にゴールを入力して優先度を選択してください";
+          actionCell.appendChild(gateMessage);
+        }
 
         row.append(titleCell, priorityCell, actionCell);
-        return row;
+        fragment.appendChild(row);
+        if (state.goalEditorTaskId === task.id) {
+          fragment.appendChild(createPriorityGoalRow(task));
+        }
+        return fragment;
       }
 
       function createPriorityButton(task, priority) {
@@ -1458,10 +2347,72 @@
         button.type = "button";
         button.style.setProperty("--priority-color", PRIORITY_COLORS[priority]);
         button.style.setProperty("--priority-soft", PRIORITY_SOFT_COLORS[priority]);
+        button.dataset.taskId = task.id;
+        button.dataset.priority = priority;
         button.setAttribute("aria-label", `${priority}を選択`);
         button.innerHTML = `<span class="priority-dot" aria-hidden="true"></span><span>${priority}</span>`;
         button.addEventListener("click", () => setPriority(task.id, priority));
         return button;
+      }
+
+      function createPriorityGoalRow(task) {
+        const row = document.createElement("tr");
+        row.className = "priority-goal-row";
+
+        const cell = document.createElement("td");
+        cell.colSpan = 3;
+
+        const form = document.createElement("form");
+        form.className = "priority-goal-panel";
+        form.setAttribute("aria-label", `${task.title}のゴール設定`);
+        form.innerHTML = `
+          <div class="priority-goal-head">
+            <strong>長期ゴールから短期ゴールを決める</strong>
+            <span>両方必須・ここで一度だけ入力</span>
+          </div>
+          <div class="priority-goal-fields">
+            <div class="priority-goal-field">
+              <label for="long-term-goal-${task.id}">長期ゴール</label>
+              <input class="goal-input" id="long-term-goal-${task.id}" type="text" autocomplete="off" placeholder="最終的に実現したい状態" aria-describedby="long-term-goal-note-${task.id} long-term-goal-error-${task.id}">
+              <span class="goal-input-note" id="long-term-goal-note-${task.id}">自由入力、または過去の候補から選択できます</span>
+              <p class="goal-field-error" id="long-term-goal-error-${task.id}" role="alert" hidden>長期ゴールを入力してください</p>
+            </div>
+            <div class="priority-goal-field">
+              <label for="short-term-goal-${task.id}">短期ゴール</label>
+              <input class="goal-input" id="short-term-goal-${task.id}" type="text" autocomplete="off" placeholder="このタスクで近づける状態" aria-describedby="short-term-goal-error-${task.id}">
+              <p class="goal-field-error" id="short-term-goal-error-${task.id}" role="alert" hidden>短期ゴールを入力してください</p>
+            </div>
+          </div>
+          <div class="priority-goal-actions">
+            <button class="secondary-button" type="button" data-cancel-goals>キャンセル</button>
+            <button class="primary-button" type="submit">${state.pendingPriority ? `${escapeHtml(state.pendingPriority)}で確定` : "保存"}</button>
+          </div>
+        `;
+
+        const longTermInput = form.querySelector(`#long-term-goal-${CSS.escape(task.id)}`);
+        const shortTermInput = form.querySelector(`#short-term-goal-${CSS.escape(task.id)}`);
+        const longTermOptions = document.createElement("datalist");
+        longTermOptions.id = `long-term-goal-options-${task.id}`;
+        getLongTermGoalHistory().forEach(({ goal }) => {
+          const option = document.createElement("option");
+          option.value = goal;
+          longTermOptions.appendChild(option);
+        });
+        longTermInput.setAttribute("list", longTermOptions.id);
+        longTermInput.insertAdjacentElement("afterend", longTermOptions);
+        longTermInput.value = task.longTermGoal || "";
+        shortTermInput.value = task.shortTermGoal || "";
+        longTermInput.addEventListener("input", () => clearInlineGoalErrors(longTermInput));
+        shortTermInput.addEventListener("input", () => clearInlineGoalErrors(shortTermInput));
+        form.querySelector("[data-cancel-goals]").addEventListener("click", closeGoalEditor);
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          savePriorityWithGoals(task.id);
+        });
+
+        cell.appendChild(form);
+        row.appendChild(cell);
+        return row;
       }
 
       function createListFooter(status, shown, total) {
@@ -1554,9 +2505,13 @@
       function createReasonSummary(task) {
         const details = document.createElement("details");
         details.className = "reason-summary";
+        const goalLines = [
+          task.longTermGoal ? `<div><strong>長期ゴール:</strong> ${escapeHtml(task.longTermGoal)}</div>` : "",
+          task.shortTermGoal ? `<div><strong>短期ゴール:</strong> ${escapeHtml(task.shortTermGoal)}</div>` : ""
+        ].join("");
         details.innerHTML = `
           <summary>根拠を確認</summary>
-          ${task.goal ? `<div class="goal-summary"><strong>ゴール:</strong> ${escapeHtml(task.goal)}</div>` : ""}
+          ${goalLines ? `<div class="goal-summary">${goalLines}</div>` : ""}
           <div class="reason-columns">
             ${createReasonGroupHtml("やるべき根拠", task.doReasons)}
             ${createReasonGroupHtml("やらないべき根拠", task.dontReasons)}
@@ -1594,18 +2549,24 @@
       }
 
       function hasReasons(task) {
-        return Boolean(task.goal) || (task.doReasons && task.doReasons.length) || (task.dontReasons && task.dontReasons.length);
+        return Boolean(task.longTermGoal) || Boolean(task.shortTermGoal) || (task.doReasons && task.doReasons.length) || (task.dontReasons && task.dontReasons.length);
+      }
+
+      function hasRequiredGoals(task) {
+        return Boolean(task.longTermGoal && task.shortTermGoal);
       }
 
       function formatDateTime(value) {
         if (!value) return "-";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "-";
         return new Intl.DateTimeFormat("ja-JP", {
           year: "numeric",
           month: "2-digit",
           day: "2-digit",
           hour: "2-digit",
           minute: "2-digit"
-        }).format(new Date(value));
+        }).format(date);
       }
 
       function escapeHtml(value) {
